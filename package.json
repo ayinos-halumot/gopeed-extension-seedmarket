@@ -1,0 +1,19 @@
+{
+  "name": "gopeed-extension-seedmarket",
+  "version": "0.1.0-dev1",
+  "private": true,
+  "type": "module",
+  "description": "Seed Market for Gopeed: DHT / RSS / Tracker torrent discovery with local archive",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dht:probe": "node tools/dht-probe.js"
+  },
+  "dependencies": {
+    "bencode": "^4.0.0",
+    "bittorrent-dht": "^11.0.9"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

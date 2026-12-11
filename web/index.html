@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>种子市场</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <!-- 一级侧栏 -->
+      <aside class="rail">
+        <div class="rail-brand" title="种子市场">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              d="M12 3c3.9 0 7 3.1 7 7 0 2.2-1 4.1-2.6 5.4l1.3 4.2-4.1-1.5A7 7 0 0 1 12 18c-3.9 0-7-3.1-7-7s3.1-8 7-8Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+            <circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </div>
+        <button class="rail-item active" data-view="market">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M4 5h16M4 12h16M4 19h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>种子市场</span>
+        </button>
+        <button class="rail-item" data-view="archive">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path
+              d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8Zm-1-3h18v3H3V5Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+            <path d="M9 12h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span>种子存档</span>
+        </button>
+        <div class="rail-spacer"></div>
+        <button class="rail-item" id="btn-settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path
+              d="M12 2.8v2.1M12 19.1v2.1M4.5 12H2.4M21.6 12h-2.1M6.2 6.2 4.7 4.7M19.3 19.3l-1.5-1.5M6.2 17.8 4.7 19.3M19.3 4.7l-1.5 1.5"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>设置</span>
+        </button>
+      </aside>
+
+      <!-- 二级侧栏 -->
+      <aside class="sub" id="subnav">
+        <div class="sub-title">种子市场</div>
+        <button class="sub-item active" data-tab="mine">我的共享<span class="count" id="c-mine">0</span></button>
+        <button class="sub-item" data-tab="share">他人共享<span class="count" id="c-share">0</span></button>
+        <button class="sub-item" data-tab="rss">RSS 种子<span class="count" id="c-rss">0</span></button>
+        <button class="sub-item" data-tab="dht">DHT 种子<span class="count" id="c-dht">0</span></button>
+        <button class="sub-item" data-tab="tracker">Tracker 种子<span class="count" id="c-tracker">0</span></button>
+        <div class="sub-title" id="archive-title" hidden>种子存档</div>
+      </aside>
+
+      <!-- 内容区 -->
+      <main class="content">
+        <header class="topbar">
+          <div class="searchbox">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <input id="search" type="search" placeholder="搜索名称或 infohash" autocomplete="off" />
+          </div>
+          <select id="sort" class="select">
+            <option value="new">最近更新</option>
+            <option value="seeders">做种数</option>
+            <option value="size">体积</option>
+          </select>
+          <button class="btn" id="btn-refresh">刷新</button>
+          <button class="btn" id="btn-search-web">在线搜索</button>
+        </header>
+
+        <div class="statusbar" id="statusbar">
+          <span class="dot" id="dot-gopeed"></span>
+          <span id="gopeed-text">检测 Gopeed…</span>
+          <span class="sep">·</span>
+          <span id="dht-text">DHT 未启用</span>
+          <span class="sep">·</span>
+          <span id="total-text">0 条</span>
+        </div>
+
+        <section class="list" id="list"></section>
+        <div class="loadmore"><button class="btn" id="btn-more" hidden>加载更多</button></div>
+      </main>
+    </div>
+
+    <!-- 详情抽屉 -->
+    <div class="drawer-mask" id="drawer-mask" hidden></div>
+    <aside class="drawer" id="drawer" hidden>
+      <header class="drawer-head">
+        <h2 id="d-title">—</h2>
+        <button class="icon-btn" id="d-close">✕</button>
+      </header>
+      <div class="drawer-body" id="d-body"></div>
+      <footer class="drawer-foot">
+        <button class="btn primary" id="d-download">下载到 Gopeed</button>
+        <button class="btn" id="d-archive">加入存档</button>
+        <button class="btn" id="d-copy">复制磁力</button>
+      </footer>
+    </aside>
+
+    <!-- 设置面板 -->
+    <div class="modal-mask" id="settings-mask" hidden>
+      <div class="modal">
+        <header class="modal-head">
+          <h2>设置</h2>
+          <button class="icon-btn" id="s-close">✕</button>
+        </header>
+        <div class="modal-body">
+          <section class="fieldset">
+            <h3>Gopeed 接口</h3>
+            <div class="row">
+              <input id="set-gopeed" class="input" placeholder="http://127.0.0.1:9999" />
+              <button class="btn" id="set-gopeed-save">保存并测试</button>
+            </div>
+            <p class="hint" id="gopeed-hint">下载按钮会把磁力链提交给这个地址的 Gopeed。</p>
+          </section>
+
+          <section class="fieldset">
+            <h3>RSS 订阅</h3>
+            <div class="row">
+              <input id="set-feed" class="input" placeholder="https://example.com/rss.xml" />
+              <button class="btn" id="set-feed-add">添加</button>
+            </div>
+            <ul class="plain-list" id="feed-list"></ul>
+          </section>
+
+          <section class="fieldset">
+            <h3>Tracker</h3>
+            <div class="row">
+              <input id="set-tracker" class="input" placeholder="http://tracker.example.org:1337/announce" />
+              <button class="btn" id="set-tracker-add">添加</button>
+              <button class="btn" id="set-tracker-check">全部检测</button>
+            </div>
+            <ul class="plain-list" id="tracker-list"></ul>
+          </section>
+
+          <section class="fieldset">
+            <h3>DHT 采集</h3>
+            <p class="hint">
+              直连 DHT 需要本机 UDP 出口可用。若状态显示“节点 0”，说明当前网络禁止 UDP，
+              DHT 栏目会一直为空——这不是程序故障。
+            </p>
+            <div class="row">
+              <button class="btn" id="dht-start">启用 DHT</button>
+              <button class="btn" id="dht-stop">停止</button>
+            </div>
+          </section>
+
+          <section class="fieldset">
+            <h3>本机种子目录</h3>
+            <p class="hint" id="torrent-dir">—</p>
+            <div class="row">
+              <button class="btn" id="scan-dir">扫描目录</button>
+              <button class="btn" id="import-gopeed">从 Gopeed 导入</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

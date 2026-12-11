@@ -1,0 +1,37 @@
+{
+  "name": "seedmarket",
+  "author": "ayinos-halumot",
+  "title": "种子市场",
+  "description": "复刻 BitComet 的种子市场：我的共享 / 他人共享 / RSS / DHT / Tracker 五类种子检索，带本地种子存档，一键下载到 Gopeed。安装后先运行扩展目录里的 start.bat 启动本地服务。",
+  "icon": "icon.png",
+  "version": "0.1.0-dev1",
+  "homepage": "https://github.com/ayinos-halumot/gopeed-extension-seedmarket",
+  "repository": {
+    "url": "https://github.com/ayinos-halumot/gopeed-extension-seedmarket"
+  },
+  "scripts": [
+    {
+      "event": "onResolve",
+      "match": {
+        "urls": ["seedmarket://*", "seedmarket://*/*"]
+      },
+      "entry": "extension/index.js"
+    },
+    {
+      "event": "onDone",
+      "match": {
+        "urls": ["seedmarket://*", "seedmarket://*/*"]
+      },
+      "entry": "extension/index.js"
+    }
+  ],
+  "settings": [
+    {
+      "name": "server",
+      "title": "本地服务地址",
+      "description": "种子市场服务的地址，默认 http://127.0.0.1:7788。改端口后这里也要改。",
+      "type": "string",
+      "value": "http://127.0.0.1:7788"
+    }
+  ]
+}

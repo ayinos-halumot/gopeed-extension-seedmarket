@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1024px;
+        height: 1024px;
+        overflow: hidden;
+        background: #141519;
+      }
+      svg {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1b1d23" />
+          <stop offset="1" stop-color="#121317" />
+        </linearGradient>
+        <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#6aa6ff" />
+          <stop offset="1" stop-color="#3f7bea" />
+        </linearGradient>
+      </defs>
+
+      <rect width="1024" height="1024" rx="222" fill="url(#bg)" />
+      <rect x="14" y="14" width="996" height="996" rx="210" fill="none" stroke="#2a2d35" stroke-width="4" />
+
+      <!-- 磁铁 U 形 -->
+      <path
+        d="M352 320v236c0 88.4 71.6 160 160 160s160-71.6 160-160V320h-96v236c0 35.3-28.7 64-64 64s-64-28.7-64-64V320z"
+        fill="url(#mark)"
+      />
+      <!-- 磁极 -->
+      <rect x="352" y="272" width="96" height="64" rx="12" fill="#e8eeff" />
+      <rect x="576" y="272" width="96" height="64" rx="12" fill="#e8eeff" />
+
+      <!-- 种子 / 核心 -->
+      <circle cx="512" cy="492" r="58" fill="#141519" />
+      <circle cx="512" cy="492" r="30" fill="#e8eeff" />
+
+      <!-- 环绕 peer 点 -->
+      <circle cx="742" cy="612" r="18" fill="#8fb8ff" opacity="0.9" />
+      <circle cx="790" cy="700" r="12" fill="#8fb8ff" opacity="0.65" />
+      <circle cx="700" cy="742" r="9" fill="#8fb8ff" opacity="0.45" />
+    </svg>
+  </body>
+</html>
