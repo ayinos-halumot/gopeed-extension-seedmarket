@@ -3,3 +3,5 @@ data/
 *.log
 probe*.png
 shot-*.png
+preview*.png
+.playwright-mcp/
