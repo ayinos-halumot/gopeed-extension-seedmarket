@@ -60,7 +60,10 @@ Gopeed → 扩展 → 输入仓库地址 → 安装：
 https://github.com/ayinos-halumot/gopeed-extension-seedmarket
 ```
 
-安装后在 Gopeed「新建任务」里输入下面任一指令：
+安装后先在扩展目录里跑一次 `start.bat`（它会自动 `npm install` 并启动服务）——
+扩展目录一般是 Gopeed 数据目录下的 `extensions/ayinos-halumot@seedmarket/`。
+
+然后在 Gopeed「新建任务」里输入下面任一指令：
 
 | 指令 | 作用 |
 | --- | --- |
@@ -70,6 +73,8 @@ https://github.com/ayinos-halumot/gopeed-extension-seedmarket
 
 > 指令执行后 Gopeed 会生成一个名为「种子市场-已打开.txt」的小任务，那是占位文件，
 > 用来让任务正常结束；直接删掉即可，不影响市场。
+>
+> 如果提示「连不上种子市场服务」，说明本地服务没启动，去扩展目录双击 `start.bat`。
 
 ## 五类种子怎么来的
 
